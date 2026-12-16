@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppTheme {
   static const Color primary = Colors.red;
@@ -40,7 +40,7 @@ class AppTheme {
     ),
     textTheme: TextTheme(bodyLarge: TextStyle(color: primarytext)),
     cardTheme: CardThemeData(
-      color: const Color.fromARGB(255, 24, 24, 24).withOpacity(0.7),
+      color: const Color.fromARGB(255, 24, 24, 24).withValues(alpha: 0.7),
       elevation: 5,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       margin: EdgeInsets.all(7),

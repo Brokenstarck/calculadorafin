@@ -25,18 +25,15 @@ class CustomTextFormField extends StatelessWidget {
         formValues[formProperty] = value;
       },
 
-      // Validamos que sea una cantidad numérica.
+      // Validamos que sea una cantidad numerica y valida.
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
           return 'Introduce una cantidad';
         }
-
         final numero = double.tryParse(value.replaceAll(',', '.'));
-
         if (numero == null) {
           return 'Introduce un número válido';
         }
-
         if (numero < 0) {
           return 'La cantidad no puede ser negativa';
         }
@@ -48,11 +45,6 @@ class CustomTextFormField extends StatelessWidget {
 
       decoration: InputDecoration(
         hintText: '0,00',
-        prefixIcon: icon != null ? Icon(icon, color: AppTheme.iconColor) : null,
-        suffixIcon: suffixIcon != null
-            ? Icon(suffixIcon, color: AppTheme.iconColor)
-            : null,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
