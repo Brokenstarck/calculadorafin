@@ -1,50 +1,52 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color primary = Colors.red;
-  static const Color primarytext = Colors.white;
-  static const Color iconColor = Colors.white;
+  // Colores principales
+  static const Color colorPrimario = Color(0xFF1565C0);
+  static const Color colorSecundario = Color(0xFF00BFA5);
+  static const Color colorFondo = Color(0xFFF5F7FA);
 
-  static final ThemeData lightTheme = ThemeData.light().copyWith(
-    appBarTheme: AppBarTheme(
-      backgroundColor: primary,
-      iconTheme: IconThemeData(size: 50, weight: 30, color: Colors.white),
+  // Colores de texto
+  static const Color colorTexto = Color(0xFF263238);
+  static const Color colorTextoSecundario = Color(0xFF78909C);
+
+  // Estilos generales
+  static const double padding = 16.0;
+  static const double radioBorde = 12.0;
+
+  // Tema global de la aplicación
+  static ThemeData theme = ThemeData(
+    useMaterial3: true,
+
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: colorPrimario,
+      primary: colorPrimario,
+      secondary: colorSecundario,
     ),
 
-    listTileTheme: ListTileThemeData(iconColor: primary),
+    scaffoldBackgroundColor: colorFondo,
 
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: primarytext,
-        padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: primary, width: 2),
-        ),
-      ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: colorPrimario,
+      foregroundColor: Colors.white,
+      centerTitle: true,
+      elevation: 0,
     ),
 
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: primary,
-      foregroundColor: primarytext,
-    ),
-
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: primary,
-        foregroundColor: primarytext,
-        elevation: 20,
-        shadowColor: Colors.black,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-      ),
-    ),
-    textTheme: TextTheme(bodyLarge: TextStyle(color: primarytext)),
     cardTheme: CardThemeData(
-      color: const Color.fromARGB(255, 24, 24, 24).withValues(alpha: 0.7),
-      elevation: 5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      margin: EdgeInsets.all(7),
+      color: Colors.white,
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(radioBorde),
+      ),
     ),
-    iconTheme: IconThemeData(color: primary),
+
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Colors.white,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(radioBorde),
+      ),
+    ),
   );
 }

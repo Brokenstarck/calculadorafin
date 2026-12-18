@@ -11,8 +11,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      home: const homeScreen(),
+      theme: AppTheme.theme,
+      home: const HomeScreen(),
     );
   }
 }
