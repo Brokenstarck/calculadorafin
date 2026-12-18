@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:calculadorafin/theme/apptheme.dart';
+import 'package:calculadorafin/widgets/custom_text_form_field.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -9,6 +10,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final Map<String, String> formValues = {};
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,6 +40,21 @@ class _HomeScreenState extends State<HomeScreen> {
             const Text(
               'Convierte monedas de forma sencilla.',
               style: TextStyle(color: AppTheme.colorTextoSecundario),
+            ),
+
+            const SizedBox(height: 30),
+
+            const Text(
+              'Cantidad',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 10),
+
+            CustomTextFormField(
+              formProperty: 'cantidad',
+              formValues: formValues,
+              icon: Icons.attach_money,
             ),
           ],
         ),
