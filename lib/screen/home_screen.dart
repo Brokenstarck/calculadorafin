@@ -12,6 +12,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final Map<String, String> formValues = {};
+  String? monedaOrigen;
+  String? monedaDestino;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
