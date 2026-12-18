@@ -199,6 +199,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 const SizedBox(height: 25),
 
+                ApiUpdateInfo(fecha: currencyData!.fecha),
+
+                const SizedBox(height: 20),
                 ConvertButton(onPressed: convertir),
 
                 const SizedBox(height: 25),
