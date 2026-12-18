@@ -106,41 +106,55 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 25),
 
-            const Text(
-              'Moneda de origen',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            if (cargando)
+              const Center(child: CircularProgressIndicator())
+            else if (error != null)
+              Column(
+                children: [
+                  Text('Error al cargar monedas: $error'),
+                  ElevatedButton(
+                    onPressed: cargarMonedas,
+                    child: const Text('Reintentar'),
+                  ),
+                ],
+              )
+            else ...[
+              const Text(
+                'Moneda de origen',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
 
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
 
-            CurrencySelector(
-              selectedCurrency: monedaOrigen,
-              currencies: currencies,
-              onChanged: (value) {
-                setState(() {
-                  monedaOrigen = value;
-                });
-              },
-            ),
+              CurrencySelector(
+                selectedCurrency: monedaOrigen,
+                currencies: currencies,
+                onChanged: (value) {
+                  setState(() {
+                    monedaOrigen = value;
+                  });
+                },
+              ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            const Text(
-              'Moneda de destino',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+              const Text(
+                'Moneda de destino',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
 
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
 
-            CurrencySelector(
-              selectedCurrency: monedaDestino,
-              currencies: currencies,
-              onChanged: (value) {
-                setState(() {
-                  monedaDestino = value;
-                });
-              },
-            ),
+              CurrencySelector(
+                selectedCurrency: monedaDestino,
+                currencies: currencies,
+                onChanged: (value) {
+                  setState(() {
+                    monedaDestino = value;
+                  });
+                },
+              ),
+            ],
           ],
         ),
       ),
