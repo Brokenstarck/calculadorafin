@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:calculadorafin/theme/apptheme.dart';
 
 class CurrencySelector extends StatelessWidget {
   final String? selectedCurrency;
@@ -30,21 +29,78 @@ class CurrencySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     final currencyName = selectedCurrency == null
         ? 'Seleccionar moneda'
-        : '$selectedCurrency - ${currencies[selectedCurrency] ?? ''}';
+        : currencies[selectedCurrency] ?? '';
 
-    return InkWell(
-      onTap: () => showCurrencyDialog(context),
-      child: InputDecorator(
-        decoration: const InputDecoration(
-          suffixIcon: Icon(Icons.arrow_drop_down),
-          border: OutlineInputBorder(),
-        ),
-        child: Text(
-          currencyName,
-          style: const TextStyle(color: AppTheme.colorTexto),
-          overflow: TextOverflow.ellipsis,
+    return Material(
+      color: colorScheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => showCurrencyDialog(context),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: colorScheme.outlineVariant),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  selectedCurrency ?? '--',
+                  style: TextStyle(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+
+              const SizedBox(width: 14),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      selectedCurrency ?? 'Seleccionar moneda',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      currencyName,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: colorScheme.onSurfaceVariant,
+                size: 24,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -95,8 +151,14 @@ class _CurrencySearchDialogState extends State<CurrencySearchDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return AlertDialog(
-      title: const Text('Seleccionar moneda'),
+      backgroundColor: colorScheme.surface,
+      title: Text(
+        'Seleccionar moneda',
+        style: TextStyle(color: colorScheme.onSurface),
+      ),
       content: SizedBox(
         width: double.maxFinite,
         height: 400,
@@ -104,9 +166,12 @@ class _CurrencySearchDialogState extends State<CurrencySearchDialog> {
           children: [
             TextField(
               controller: searchController,
-              decoration: const InputDecoration(
+              style: TextStyle(color: colorScheme.onSurface),
+              decoration: InputDecoration(
                 hintText: 'Buscar moneda...',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: colorScheme.surfaceContainerHighest,
               ),
               onChanged: filterCurrencies,
             ),
@@ -120,8 +185,23 @@ class _CurrencySearchDialogState extends State<CurrencySearchDialog> {
                   final currency = filteredCurrencies[index];
 
                   return ListTile(
-                    title: Text(currency.key),
-                    subtitle: Text(currency.value),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                    title: Text(
+                      currency.key,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    subtitle: Text(
+                      currency.value,
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
+                    ),
+                    trailing: Icon(
+                      Icons.arrow_forward_ios,
+                      size: 14,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                     onTap: () {
                       widget.onChanged(currency.key);
                     },
